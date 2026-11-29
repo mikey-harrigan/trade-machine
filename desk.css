@@ -1,0 +1,162 @@
+/* The owner's console: the same desk as the public page, seen from the clerk's side.
+   The public page is handed one canary sheet. Back here the navy blotter it lay on is the whole surface, and
+   the papers on it keep their meaning from the carbonless set in style.css: a white original is something
+   to act on, the pink copy is the record of what happened, and canary is only ever what the public gets to
+   read (the copy panel). Printed on the blotter itself, in canary, is the furniture: headings and tabs.
+   The class names are layout names; the page draws whatever document it is handed.
+   Loaded after style.css, which supplies the inks, the faces, the form cells and the stamps. */
+
+[hidden] { display: none !important; }
+.blotter { color: var(--paper); }
+.blotter a { color: var(--canary); }
+.blotter :focus-visible { outline-color: var(--canary); }
+.desk { max-width: 44rem; margin: 0 auto; padding: 0 var(--gutter) 3rem; }
+/* Every name and note back here was written by someone else and may be one unbroken run wider than the slip,
+   so text breaks wherever it has to before it widens the page. */
+#console { overflow-wrap: anywhere; }
+
+.deskhead { padding: 1.1rem 0 1rem; border-bottom: 5px solid var(--canary); }
+.deskhead .label, .deskhead h1 { color: var(--canary); }
+.deskhead h1 { font-size: clamp(4.75rem, 25vw, 9.5rem); padding-bottom: 0.1em; }
+.deskhead__line { margin-top: 0.7rem; max-width: 34rem; }
+
+/* ---- furniture printed on the blotter ---- */
+.tabs {
+  position: sticky; top: 0; z-index: 2; display: flex; gap: 1.2rem; overflow-x: auto; scrollbar-width: none;
+  margin: 0 calc(-1 * var(--gutter)); padding: 0.65rem var(--gutter) 0.45rem;
+  background: var(--desk); border-bottom: 1px solid var(--canary);
+}
+.tabs a { font: 400 1.25rem/1 var(--gothic); letter-spacing: 0.05em; text-decoration: none; white-space: nowrap; }
+#console section { scroll-margin-top: 3rem; }
+.head { margin-top: 2.75rem; font: 400 2.5rem/1 var(--gothic); letter-spacing: 0.02em; color: var(--canary); }
+.subhead { margin-top: 1.75rem; font: 400 1.6rem/1 var(--gothic); letter-spacing: 0.03em; color: var(--canary); }
+.desknote { margin-top: 0.75rem; max-width: 36rem; }
+.deskfoot { display: grid; gap: 0.9rem; justify-items: start; margin-top: 3rem; padding-top: 1rem; border-top: 5px solid var(--canary); }
+
+/* ---- papers ---- */
+.slip {
+  --bg: var(--paper);
+  margin-top: 1rem; padding: 0.9rem; background: var(--bg); color: var(--typed);
+  box-shadow: 0 0.3rem 0.9rem rgb(0 0 0 / 0.3);
+}
+.slip--carbon { --bg: var(--carbon); }
+.slip--alarm { border-left: 0.4rem solid var(--red); }
+.slip a { color: var(--ink); }
+.slip :focus-visible { outline-color: var(--ink); }
+.slip > * + * { margin-top: 0.75rem; }
+.slip > .label--rule { margin-top: 1.4rem; }
+.slip > .label--rule:first-child { margin-top: 0; }
+.slip .fields > div { background: var(--bg); }
+.slip .fields { grid-template-columns: 1fr 1fr; }
+.slip .fields dd { overflow-wrap: anywhere; }
+.slip .fields > div:last-child:nth-child(odd) { grid-column: span 2; }
+.slip .ruled { margin: 0.5rem 0 0; }
+.lead { font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
+.typed { overflow-wrap: anywhere; }
+.absent { padding: 0.6rem 0.7rem; border: 1px dashed var(--ink); color: var(--ink); }
+.headline { display: flex; align-items: center; gap: 0.9rem; font-weight: 700; }
+.headline .stamp { flex: none; margin: 0.2rem 0.1rem; }
+.problems li::before { content: "X "; font-weight: 700; }
+.plain li { padding: 0.2rem 0; overflow-wrap: anywhere; }
+.split { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.2rem 0.75rem; }
+.chips .chip { display: block; font-weight: 700; overflow-wrap: anywhere; }
+.chips + p { margin-top: 0.4rem; }
+
+.press {
+  padding: 0.7rem 1rem 0.6rem; font: 700 1rem var(--courier); color: var(--canary); background: var(--ink);
+  border: 0; border-radius: 0; cursor: pointer;
+}
+.press:disabled { opacity: 0.55; cursor: progress; }
+.press--quiet { color: var(--canary); background: none; border: 1px solid var(--canary); }
+
+/* ---- the lock ---- */
+.lock { max-width: 27rem; margin-top: 1.5rem; }
+.lock form > * + * { margin-top: 0.6rem; }
+.lock input[type="password"] {
+  display: block; width: 100%; padding: 0.6rem; font: 700 1.125rem var(--courier); color: var(--typed);
+  background: #fff; border: var(--rule); border-radius: 0;
+}
+.lock__stay { border-top: 0; }
+.lock__go { display: flex; align-items: center; gap: 1.1rem; min-height: 3.4rem; }
+
+/* ---- rows, tables, expanders ---- */
+.row > * + * { margin-top: 0.25rem; }
+.row__top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+.row__main { font-weight: 700; overflow-wrap: anywhere; }
+.row__sub { display: block; font-weight: 400; }
+.row__side { font-weight: 700; white-space: nowrap; }
+.rows--ruled > .row { padding: 0.55rem 0; border-bottom: 1px dashed var(--ink); }
+.rows--plain > .row { padding: 0.75rem 0; border-bottom: 1px dashed var(--ink); }
+.rows--plain > .row > * + * { margin-top: 0.3rem; }
+.rows--plain .fine { overflow-wrap: anywhere; }
+.more > summary { cursor: pointer; list-style: none; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::before { content: "+ "; font-weight: 700; }
+.more[open] > summary::before { content: "- "; }
+.more > * + * { margin-top: 0.4rem; }
+
+.fold { border-bottom: 1px dashed var(--ink); }
+.fold summary { display: grid; grid-template-columns: var(--columns); column-gap: 0.5rem; align-items: baseline; padding: 0.5rem 0; cursor: pointer; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold__cell--0 { font: 400 1.0625rem/1.1 var(--gothic); letter-spacing: 0.045em; color: var(--ink); }
+.fold__cell--1 small, .table small, .bars small { font-size: 0.8125rem; }
+.fold__cell--2 { font-size: 0.8125rem; color: var(--ink); }
+.fold details > p { margin: 0 0 0.5rem 3.4rem; }
+
+.bars { display: grid; grid-template-columns: auto 1fr 2.8rem; gap: 0.4rem 0.6rem; align-items: center; }
+.bars > b:nth-child(3n) { text-align: right; }
+
+.table__head, .table__row { display: grid; grid-template-columns: var(--columns); column-gap: 0.5rem; align-items: baseline; padding: 0.3rem 0.25rem; }
+.table__head { font: 400 1.0625rem/1.1 var(--gothic); letter-spacing: 0.045em; color: var(--ink); border-bottom: var(--rule); }
+.table__row { border-bottom: 1px dashed var(--ink); }
+.table span { overflow-wrap: anywhere; }
+.table .end { text-align: right; }
+.table__row--mark { font-weight: 700; background: var(--canary); }
+.table--compact .table__row { font-size: 0.875rem; }
+
+/* ---- the line chart ---- */
+.chart { margin: 0.9rem 0 0; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart__grid { stroke: var(--ink); stroke-width: 0.5; stroke-dasharray: 2 3; }
+.chart__tick { font: 400 9px var(--courier); fill: var(--ink); }
+.chart__line { fill: none; stroke: var(--typed); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart__line--accent { stroke: var(--red); stroke-width: 1.5; }
+.chart__dot { fill: var(--typed); }
+.key { display: inline-block; width: 1.1rem; border-top: 2px solid var(--typed); vertical-align: middle; }
+.key--accent { border-color: var(--red); }
+
+/* ---- columns, panels, pairs ---- */
+.pair { display: grid; gap: 0 1.25rem; align-items: start; }
+.sides { border: var(--rule); }
+.sides > div { padding: 0.5rem 0.7rem 0.6rem; }
+.sides .label--rule, .panel--highlight .label--rule { margin-top: 0; }
+.sides > div + div { border-top: var(--rule); }
+.panel--highlight { margin: 0.9rem -0.9rem -0.9rem; padding: 0.8rem 0.9rem 0.9rem; background: var(--canary); }
+.panel--highlight > * + * { margin-top: 0.5rem; }
+.pairs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.15rem 0.75rem; }
+.pairs dd { overflow-wrap: anywhere; text-align: right; }
+.ruled { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.15rem 1rem; }
+.ruled > div { display: flex; justify-content: space-between; gap: 0.5rem; border-bottom: 1px dashed var(--ink); }
+.ruled dd { font-size: 0.8125rem; }
+
+/* ---- a log of decisions: a stamp happened, a dashed tag would have ---- */
+.rows--log > .row { padding: 0.8rem 0; border-bottom: var(--rule); }
+.slip--carbon .rows--log > .row:first-child { padding-top: 0; }
+.slip--carbon .rows--log > .row:last-child { padding-bottom: 0; border-bottom: 0; }
+.rows--log .stamp { font-size: 1.15rem; border-width: 2px; outline-offset: 2px; transform: rotate(-3deg); }
+.row .more { margin-top: 0.4rem; }
+.tag {
+  padding: 0.25em 0.5em 0.15em; border: 2px dashed var(--ink); color: var(--ink); white-space: nowrap;
+  font: 400 1.0625rem/1 var(--gothic); letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+.blotter .fresh { color: var(--ink); background: var(--canary); }
+
+@media (min-width: 64rem) {
+  .desk { max-width: 76rem; }
+  .tabs { margin: 0; padding-left: 0; padding-right: 0; }
+  .stack--columns { columns: 2; column-gap: 1.25rem; margin-top: 1rem; }
+  .stack--columns > .slip { break-inside: avoid; margin: 0 0 1rem; }
+  .pair { grid-template-columns: 1fr 1fr; }
+  .stack--narrow { max-width: 46rem; }
+}

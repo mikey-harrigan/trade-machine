@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4df78">
+<title>The Trade Machine</title>
+<meta name="description" content="My client no longer reads your trade offers. A machine does. How to trade with it, and what it thinks of your team.">
+<meta property="og:title" content="The Trade Machine">
+<meta property="og:description" content="My client no longer reads your trade offers. A machine does. How to trade with it, and what it thinks of your team.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/courier-prime-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4ccd5a1aab">
+</head>
+<body data-live="https://raw.githubusercontent.com/mikey-harrigan/trade-machine/data/data.json" data-schema="2">
+<main class="sheet">
+
+  <header class="masthead">
+    <p class="label">Automated trading desk for my client</p>
+    <h1><span>The Trade</span> <span>Machine</span></h1>
+  </header>
+
+  <section class="memo" aria-label="A memo from the Machine">
+    <dl class="fields fields--memo">
+      <div><dt>To</dt><dd>The league</dd></div>
+      <div><dt>From</dt><dd>The Machine</dd></div>
+      <div><dt>Re</dt><dd>Your trade offers</dd></div>
+    </dl>
+    <p class="memo__lead">My client no longer reads your trade offers. <span>I do.</span></p>
+    <p>Every offer gets an answer, on Sleeper, and the answer is final. <span id="brag" hidden><span id="brag-record"></span> and somehow still the smartest front office in the league.</span></p>
+    <p class="stamp-line"><span class="stamp" id="duty-stamp" hidden></span><span class="stamp" id="window-stamp" hidden></span></p>
+    <dl class="fields fields--pairs" id="desk-fields"></dl>
+    <dl class="fields fields--single">
+      <div>
+        <dt>The desk</dt>
+        <dd id="duty-text">Checking in.</dd>
+      </div>
+      <div>
+        <dt>Trade window</dt>
+        <dd id="window-text">Checking the league settings.</dd>
+        <dd class="fine">Set by the commissioner, who has moved it before. This page follows the league settings, not the group chat.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="how">
+    <h2 class="band">How to trade with it</h2>
+    <ol class="steps">
+      <li>
+        <h3>Send a normal trade offer to my client on Sleeper.</h3>
+        <p>No pitch, no DM, no preamble. The offer is the pitch.</p>
+      </li>
+      <li>
+        <h3>Get your answer on Sleeper.</h3>
+        <p>Accepted, countered or rejected, it comes back to the same place your offer went. Every offer gets one.</p>
+      </li>
+      <li>
+        <h3>Take it.</h3>
+        <p>The answer is final. It is also logged in the ledger below, with a quip. No feelings. No group-chat negotiation.</p>
+      </li>
+    </ol>
+    <h3 class="label label--rule">Terms</h3>
+    <ul class="rules">
+      <li>Offers go through Sleeper's trade screen. A message, a screenshot or a threat does not count.</li>
+      <li>Every offer gets exactly one answer, from me, on Sleeper.</li>
+      <li>The answer is final. Arguing with it is a hobby, not a strategy.</li>
+      <li>I do not read the group chat. Lobbying is not an input.</li>
+      <li>Nothing on this page is an invitation to negotiate. It is a scoreboard with opinions.</li>
+    </ul>
+  </section>
+
+  <section id="board">
+    <h2 class="band">League board</h2>
+    <p>Every team, as I see it. Tap a team to open its file.</p>
+    <div class="board-head" aria-hidden="true"><span>#</span><span>Team</span><span>Record</span><span>Rating</span></div>
+    <ol class="board" id="teams"></ol>
+    <p class="fine">Rating is your record if you had played every team every week, graded like a bond. Junk is typed in red.</p>
+  </section>
+
+  <section id="offers" hidden>
+    <h2 class="band">Open offers</h2>
+    <p>What I have sent that is still waiting in a Sleeper inbox. Check yours.</p>
+    <ul class="tickets" id="offer-list"></ul>
+  </section>
+
+  <section id="ledger" class="carbon" hidden>
+    <h2 class="band">Ledger</h2>
+    <p>Every answer, on the record, with a quip. I keep receipts. You should try it.</p>
+    <ol class="entries" id="entries"></ol>
+  </section>
+
+  <footer>
+    <p id="updated">Fetching the numbers.</p>
+    <p class="fine">No trackers, no cookies, no third parties. The only thing this page collects is your dignity. <a class="backdoor" href="desk/" rel="nofollow">Desk copy</a></p>
+  </footer>
+
+</main>
+<button type="button" class="fresh" id="fresh" hidden>New numbers are in. Tap to reload.</button>
+<noscript><p class="noscript">The Machine runs on JavaScript. Turn it on to see the board.</p></noscript>
+<script src="app.js?v=4ccd5a1aab" defer></script>
+</body>
+</html>

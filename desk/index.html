@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#131c52">
+<title>Private console</title>
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/courier-prime-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=4ccd5a1aab">
+<link rel="stylesheet" href="../desk.css?v=4ccd5a1aab">
+</head>
+<body class="blotter" data-live="https://raw.githubusercontent.com/mikey-harrigan/trade-machine/data/desk.json" data-bundled="../desk.json" data-schema="2" data-min-iterations="600000">
+<main class="desk">
+
+  <header class="deskhead">
+    <p class="label">Owner only. Not the public page.</p>
+    <h1>Console</h1>
+    <p class="deskhead__line">Everything on this page is sealed and opens for one password. <a href="../">Go to the public page.</a></p>
+  </header>
+
+  <section class="slip lock" id="lock" aria-labelledby="lock-heading">
+    <h2 class="label" id="lock-heading">Owner login</h2>
+    <form id="unlock" autocomplete="on">
+      <label class="label" for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+      <label class="pick lock__stay"><input type="checkbox" id="stay"><span>Stay unlocked on this device</span></label>
+      <p class="fine">Keeps a key this browser can use but cannot read back out. The password itself is never stored.</p>
+      <div class="lock__go">
+        <button type="submit" class="press" id="unlock-button">Unlock</button>
+        <span class="stamp stamp--red" id="lock-stamp" hidden>Denied</span>
+      </div>
+      <p id="lock-said" role="status" aria-live="polite">Sealed. It opens for one password.</p>
+    </form>
+  </section>
+
+  <div id="console" hidden>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    <div id="sections"></div>
+    <footer class="deskfoot">
+      <p id="updated"></p>
+      <button type="button" class="press press--quiet" id="relock">Lock this device</button>
+    </footer>
+  </div>
+
+</main>
+<button type="button" class="fresh" id="fresh" hidden>New numbers are in. Tap to show them.</button>
+<noscript><p class="noscript">The console opens with JavaScript. Turn it on.</p></noscript>
+<script src="../desk.js?v=4ccd5a1aab" defer></script>
+</body>
+</html>

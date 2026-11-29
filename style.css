@@ -1,0 +1,169 @@
+/* The Trade Machine: the league's copy of a trade ticket.
+   Canary carbonless paper, preprinted in form blue (League Gothic), filled in by the Machine on a
+   typewriter (Courier Prime), rubber-stamped in red, green and blue. Preprinted = structure; typed =
+   the Machine's words and numbers; a stamp = a verdict. */
+
+@font-face { font-family: "League Gothic"; src: url("fonts/league-gothic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Courier Prime"; font-weight: 400; src: url("fonts/courier-prime-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Courier Prime"; font-weight: 700; src: url("fonts/courier-prime-700.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --canary: #f4df78;   /* the league's copy */
+  --paper: #fffdf3;    /* the original: tickets you can act on */
+  --carbon: #f4bcc8;   /* the pink desk copy: the ledger */
+  --ink: #1c2f8e;      /* preprinted form ink */
+  --typed: #17171d;    /* typewriter ribbon, black half */
+  --red: #b3211b;      /* ribbon red half, and the reject stamp */
+  --green: #136b44;    /* the accept stamp */
+  --desk: #131c52;     /* what the sheet lies on */
+  --gothic: "League Gothic", "DIN Condensed", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --courier: "Courier Prime", "Courier New", Courier, monospace;
+  --rule: 1px solid var(--ink);
+  --gutter: 1rem;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--desk); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 400 0.9375rem/1.5 var(--courier); color: var(--typed); }
+[hidden] { display: none !important; }
+p, ol, ul, dl, dd, h1, h2, h3, fieldset { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+b { font-weight: 700; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.sheet { max-width: 40rem; margin: 0 auto; padding: 0 var(--gutter); background: var(--canary); overflow-x: clip; }
+.sheet > section > p, .memo > p { margin-top: 0.75rem; max-width: 34rem; }
+
+/* ---- preprinted type ---- */
+.label, dt, .board-head {
+  font: 400 1.0625rem/1.1 var(--gothic); letter-spacing: 0.045em; color: var(--ink);
+}
+.fine { font-size: 0.8125rem; line-height: 1.45; color: var(--ink); }
+.red { color: var(--red); }
+
+.masthead { padding: 1.1rem 0 0.9rem; border-bottom: 5px solid var(--ink); }
+h1 { font: 400 clamp(5.25rem, 28.5vw, 11.5rem)/0.83 var(--gothic); color: var(--ink); margin-top: 0.35rem; }
+h1 span { display: block; }
+
+.band {
+  margin: 2.75rem calc(-1 * var(--gutter)) 0; padding: 0.55rem var(--gutter) 0.4rem;
+  font: 400 2rem/1 var(--gothic); letter-spacing: 0.02em; background: var(--ink); color: var(--canary);
+}
+
+/* ---- form cells: a label printed in the corner, the entry typed below ---- */
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr)); gap: 1px; margin-top: 1rem; background: var(--ink); border: var(--rule); }
+.fields > div { padding: 0.3rem 0.55rem 0.4rem; background: var(--canary); }
+.fields dd { font-weight: 700; }
+.fields dd.fine { font-weight: 400; margin-top: 0.3rem; }
+.fields--memo { grid-template-columns: 1fr; margin-top: 1.1rem; }
+.fields--memo > div { display: grid; grid-template-columns: 3.25rem 1fr; align-items: baseline; }
+.fields--single { grid-template-columns: 1fr; margin-top: -1px; }
+.fields--pairs { grid-template-columns: 1fr 1fr; }
+
+/* ---- the memo ---- */
+.memo .memo__lead { font-size: 1.25rem; line-height: 1.3; font-weight: 700; margin-top: 1.25rem; }
+.memo__lead span:last-child { display: block; }
+.memo .stamp-line { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 1.5rem 1.2rem; min-height: 3.6rem; margin: 1.1rem 0.5rem -0.6rem 0; position: relative; z-index: 1; }
+#duty-stamp { font-size: 1.6rem; transform: rotate(4deg); }
+
+/* ---- stamps: the one loud thing on the page ---- */
+.stamp {
+  display: inline-block; padding: 0.2em 0.5em 0.1em; border: 3px solid; border-radius: 0.3em;
+  outline: 1px solid; outline-offset: 2px;
+  font: 400 1.5rem/1 var(--gothic); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  transform: rotate(-5deg); mix-blend-mode: multiply; opacity: 0.9;
+}
+.stamp--red { color: var(--red); }
+.stamp--green { color: var(--green); }
+.stamp--blue { color: var(--ink); }
+.stamp--hero { font-size: 2.6rem; transform: rotate(-7deg); }
+.stamp--thunk { animation: thunk 260ms cubic-bezier(0.2, 0.9, 0.3, 1.25) both; }
+@keyframes thunk {
+  from { opacity: 0; scale: 2.3; }
+  to { opacity: 0.9; scale: 1; }
+}
+
+/* ---- how to trade ---- */
+.steps { counter-reset: step; margin-top: 1.1rem; border: var(--rule); }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 3rem 1fr; padding: 0.7rem 0.75rem 0.8rem 0; }
+.steps li + li { border-top: var(--rule); }
+.steps li::before { content: counter(step); grid-row: span 2; font: 400 3.1rem/0.9 var(--gothic); color: var(--ink); text-align: center; }
+.steps h3 { font: 700 1rem/1.35 var(--courier); }
+.steps p { margin-top: 0.3rem; }
+.label--rule { margin-top: 1.5rem; padding-bottom: 0.25rem; border-bottom: var(--rule); }
+.rules li { padding: 0.55rem 0 0.55rem 1.6rem; border-bottom: 1px dashed var(--ink); position: relative; }
+.rules li::before { content: "X"; position: absolute; left: 0.15rem; font-weight: 700; color: var(--red); }
+
+/* ---- league board ---- */
+.board-head, .team__top { display: grid; grid-template-columns: 1.9rem 1fr 3.4rem 3.1rem; column-gap: 0.5rem; }
+.board-head { margin-top: 1rem; padding-bottom: 0.2rem; border-bottom: var(--rule); }
+.board-head span:nth-child(n + 3), .team__record, .team__rating { text-align: right; }
+.team { border-bottom: var(--rule); }
+.team summary { display: block; padding: 0.6rem 0 0.7rem; cursor: pointer; list-style: none; }
+.team summary::-webkit-details-marker { display: none; }
+.team__top { align-items: baseline; }
+.team__rank { font: 400 1.6rem/1 var(--gothic); color: var(--ink); }
+.team__who b { display: block; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.team__name { font-size: 0.8125rem; overflow-wrap: anywhere; }
+.team__tag { font: 400 0.9375rem/1 var(--gothic); letter-spacing: 0.06em; color: var(--ink); border: 1px solid; border-radius: 0.2em; padding: 0.12em 0.35em 0.02em; margin-left: 0.4rem; vertical-align: 0.1em; white-space: nowrap; }
+.team__record, .team__rating { font-weight: 700; font-size: 1.0625rem; }
+.team__roast, .team__cue { margin: 0.45rem 0 0 2.4rem; }
+.team__cue::before { content: "+ open the file"; }
+details[open] > summary .team__cue::before { content: "- close the file"; }
+.file { margin: 0 0 0.9rem 2.4rem; }
+.file .fields { margin-top: 0; grid-template-columns: 1fr 1fr; }
+.file li { padding: 0.55rem 0 0; }
+.file li + li { margin-top: 0.55rem; border-top: 1px dashed var(--ink); }
+.cut { padding: 0.25rem 0 0.15rem; border-bottom: var(--rule); text-align: center; color: var(--red); font: 400 0.9375rem/1.2 var(--gothic); letter-spacing: 0.12em; background: repeating-linear-gradient(90deg, var(--red) 0 0.5rem, transparent 0 0.85rem) left 50% / 100% 2px no-repeat; }
+.cut span { background: var(--canary); padding: 0 0.6rem; }
+
+/* ---- tickets: open offers, on the white original ---- */
+.tickets { display: grid; gap: 0.9rem; margin-top: 1rem; }
+.ticket { background: var(--paper); border: var(--rule); }
+.ticket__cell { padding: 0.5rem 0.7rem 0.6rem; border-bottom: var(--rule); }
+.ticket__head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.ticket__head .stamp { font-size: 1.15rem; border-width: 2px; outline-offset: 2px; transform: rotate(-3deg); }
+.ticket__sides > div { padding: 0.5rem 0.7rem 0.6rem; }
+.ticket__sides > div + div { border-top: var(--rule); }
+.asset { display: block; font-weight: 700; overflow-wrap: anywhere; }
+.asset small { font: inherit; font-weight: 400; font-size: 0.8125rem; white-space: nowrap; }
+.empty { margin-top: 1rem; padding: 0.7rem; border: 1px dashed var(--ink); }
+
+/* ---- ledger: the pink desk copy ---- */
+.carbon { margin: 2.75rem calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 1.5rem; background: var(--carbon); }
+.carbon .band { margin-top: 0; color: var(--carbon); }
+.carbon > p { margin-top: 0.75rem; }
+.entries { margin-top: 0.6rem; }
+.entry { padding: 0.8rem 0; border-bottom: var(--rule); }
+.entry__head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.entry__head .fine { display: block; }
+.entry__head .stamp { font-size: 1.15rem; border-width: 2px; outline-offset: 2px; transform: rotate(-3deg); }
+.entry__deal { margin-top: 0.4rem; }
+.entry__quip { margin-top: 0.3rem; }
+
+/* ---- footer ---- */
+footer { margin-top: 2.75rem; padding: 1rem 0 2.5rem; border-top: 5px solid var(--ink); }
+.carbon + footer { margin-top: 0; }
+footer .fine { margin-top: 0.6rem; }
+.backdoor { color: inherit; white-space: nowrap; }
+
+.fresh {
+  position: fixed; left: 50%; bottom: 1rem; translate: -50% 0; z-index: 2; padding: 0.7rem 1rem 0.6rem;
+  font: 700 0.9375rem var(--courier); color: var(--canary); background: var(--ink); border: 0; border-radius: 0;
+  box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 0.35); cursor: pointer;
+}
+.noscript { max-width: 40rem; margin: 0 auto; padding: 1rem; background: var(--paper); font-weight: 700; }
+
+@media (min-width: 44rem) {
+  :root { --gutter: 2rem; }
+  body { font-size: 1rem; }
+  .sheet { margin: 2.5rem auto; box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / 0.4); }
+  h1 { font-size: 11.5rem; }
+  .ticket__sides { display: grid; grid-template-columns: 1fr 1fr; }
+  .ticket__sides > div + div { border-top: 0; border-left: var(--rule); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp--thunk { animation: none; }
+}
