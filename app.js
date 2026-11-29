@@ -1,5 +1,5 @@
-// The Trade Machine: fills the preprinted form from one data object (the contract is documented in
-// frontoffice/site.py). Two copies of that object exist: the one bundled with this page and the live one
+// The Trade Machine: fills the preprinted form from one data object (the contract is documented with the
+// build). Two copies of that object exist: the one bundled with this page and the live one
 // on the data branch. Whichever is newest is shown. Every value reaches the page as a text node, never
 // as markup, because team names are written by the people this page makes fun of.
 "use strict";
@@ -124,7 +124,7 @@ function renderOffers(offers, data) {
   if (!offers) return;
   const tickets = offers.map((offer) => el("li", "ticket",
     el("div", "ticket__cell ticket__head", el("p", "", el("span", "label", "With "), el("b", "", offer.with)), stamp(...STAMPS[offer.status])),
-    sides(offer)));
+    offer.sends && sides(offer)));
   const none = el("li", "empty", !data.window.open ? "Nothing on the table. The trade window is closed."
     : data.bot && data.bot.armed ? "Nothing on the table right now. Send an offer on Sleeper and the Machine will answer it."
     : "Nothing on the table. The Machine sends no offers until it is switched on.");
@@ -136,7 +136,7 @@ function renderLedger(ledger, data) {
   if (!ledger) return;
   const entries = ledger.map((entry) => el("li", "entry",
     el("div", "entry__head", el("p", "", el("b", "", entry.with), el("span", "fine", utcDay.format(new Date(entry.date)))), stamp(...STAMPS[entry.verdict])),
-    el("p", "entry__deal", el("span", "label", "Sends "), entry.sends.map((a) => a.name).join(", ") || "nothing",
+    entry.sends && el("p", "entry__deal", el("span", "label", "Sends "), entry.sends.map((a) => a.name).join(", ") || "nothing",
       el("span", "label", " for "), entry.receives.map((a) => a.name).join(", ") || "nothing"),
     el("p", "entry__quip", entry.quip)));
   const none = el("li", "entry", data.bot && data.bot.armed ? "No decisions yet. Be the first to get rejected."

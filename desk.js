@@ -1,5 +1,5 @@
 // The owner's console page. It holds no data and no wording of its own, and it knows nothing about what it shows.
-// It fetches an envelope of ciphertext (the format is documented in frontoffice/admin.py), derives the key from
+// It fetches an envelope of ciphertext (the format is documented with the build), derives the key from
 // the password with PBKDF2 and opens it with AES-GCM, all in WebCrypto. A wrong password and a tampered file fail
 // the same way, on the tag. What it opens is a presentation document: sections made of a few layout blocks
 // (paragraph, grid of labelled cells, table, list of expandable rows, chart, ...), every word and number already
